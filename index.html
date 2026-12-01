@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f8ff" />
+  <title>ClassMate — учиться проще</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ClassMate — главная">
+        <span class="brand-mark">C</span><span>ClassMate</span>
+      </a>
+      <div class="side-label">МЕНЮ</div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Главная</button>
+      <button class="nav-item" data-view="solver"><span>✦</span> Решить задание</button>
+      <button class="nav-item" data-view="practice"><span>▤</span> Тренировка</button>
+      <button class="nav-item" data-view="saved"><span>♡</span> Избранное</button>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Учись в своём темпе</strong>
+          <p>ClassMate помогает понять тему, а не просто переписать ответ.</p>
+        </div>
+        <div class="profile"><div class="avatar">У</div><div><strong>Ученик</strong><small>Мой кабинет</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">C</span> ClassMate</div>
+        <div class="breadcrumb">Твой учебный помощник <span>/</span> Главная</div>
+        <div class="top-actions"><span class="free-pill"><i></i> Бесплатно</span><button class="icon-btn" aria-label="Уведомления">♧</button></div>
+      </header>
+
+      <section class="page active-page" id="home-view">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>✦</span> ТВОЙ УМНЫЙ ПОМОЩНИК</div>
+            <h1>Привет! Что будем<br/><em>изучать сегодня?</em></h1>
+            <p>Разберём домашнее задание, объясним сложную тему и подготовимся к контрольной — шаг за шагом.</p>
+            <button class="primary-btn" id="hero-start">Решить задание <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="book">📚</div><div class="spark s1">✦</div><div class="spark s2">✧</div>
+            <div class="float-note note-one">+ Отлично!</div><div class="float-note note-two">Идея понятна 💡</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow muted">НАЧНИ ОТСЮДА</span><h2>Выбери свой класс</h2></div><span class="subtle">1–11 классы</span></div>
+        <div class="grade-grid" id="grade-grid"></div>
+
+        <div class="section-heading subjects-heading"><div><span class="eyebrow muted">ПОПУЛЯРНЫЕ ПРЕДМЕТЫ</span><h2>Что будем проходить?</h2></div><button class="text-btn" id="all-subjects">Все предметы →</button></div>
+        <div class="subject-grid" id="subject-grid"></div>
+
+        <div class="bottom-banner"><div class="banner-icon">✦</div><div><strong>Не понял объяснение?</strong><p>Попроси ClassMate объяснить проще или показать другой пример.</p></div><button class="outline-btn" id="banner-start">Попробовать</button></div>
+        <footer>ClassMate © 2026 <span>Создано, чтобы учиться с пониманием.</span></footer>
+      </section>
+
+      <section class="page" id="solver-view">
+        <button class="back-link" data-view="home">← На главную</button>
+        <div class="section-intro"><div class="eyebrow">✦ ПОМОЩНИК CLASSMATE</div><h1>Разберём задание</h1><p>Введи условие — и получи понятное объяснение на уровне своего класса.</p></div>
+        <div class="solver-layout">
+          <div class="solver-card">
+            <label for="grade-select">Твой класс</label>
+            <select id="grade-select"></select>
+            <label for="subject-select">Предмет</label>
+            <select id="subject-select"></select>
+            <label for="task-input">Текст задания</label>
+            <textarea id="task-input" rows="6" placeholder="Например: В каком году родился Наполеон?"></textarea>
+            <div class="form-bottom"><span>⌁ Фото-задания можно подключить на следующем этапе</span><button class="primary-btn" id="solve-btn">Объяснить <span>✦</span></button></div>
+            <p class="privacy-note">Не вводи пароли, адрес, телефон или другие личные данные.</p>
+          </div>
+          <div class="tips-card"><div class="tip-emoji">💡</div><h3>Как получить лучший ответ?</h3><ul><li>Напиши условие полностью.</li><li>Укажи, что именно непонятно.</li><li>Попроси пример, если тема новая.</li></ul><div class="tip-bottom">Наша цель — чтобы ты смог решить похожее задание самостоятельно.</div></div>
+        </div>
+        <div class="answer-card hidden" id="answer-card"><div class="answer-top"><span class="answer-badge">✦ ОБЪЯСНЕНИЕ</span><button class="text-btn" id="save-answer">♡ В избранное</button></div><div id="answer-content"></div><div class="answer-actions"><button class="outline-btn" id="simpler-btn">Объясни проще</button><button class="outline-btn" id="example-btn">Дай похожий пример</button></div></div>
+      </section>
+
+      <section class="page" id="practice-view">
+        <button class="back-link" data-view="home">← На главную</button>
+        <div class="section-intro"><div class="eyebrow">ТРЕНИРОВКА</div><h1>Проверь, что запомнил</h1><p>Небольшие вопросы помогают закрепить знания.</p></div>
+        <div class="practice-card"><div class="practice-icon">🧠</div><h2>Мини-викторина</h2><p>Выбери предмет и потренируйся на коротких вопросах.</p><select id="quiz-subject"><option>История</option><option>Математика</option><option>География</option></select><button class="primary-btn" id="quiz-start">Начать тренировку →</button><div id="quiz-area" class="quiz-area"></div></div>
+      </section>
+
+      <section class="page" id="saved-view">
+        <button class="back-link" data-view="home">← На главную</button>
+        <div class="section-intro"><div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h1>Избранное</h1><p>Сохраняй полезные объяснения, чтобы вернуться к ним позже.</p></div>
+        <div id="saved-list" class="saved-list"><div class="empty-state">♡<h3>Пока здесь пусто</h3><p>Реши задание и нажми «В избранное».</p></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
