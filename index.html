@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>ClassMate — учись с пониманием</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">C</span> ClassMate</a>
+    <span class="top-note">Учёба понятнее каждый день</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ТВОЙ ПОМОЩНИК В УЧЁБЕ</p>
+        <h1>Разбирайся в теме,<br><span>а не просто списывай</span></h1>
+        <p class="hero-copy">Выбери класс и предмет, изучай короткие объяснения, решай примеры и проверяй себя.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">📚<span>✦</span></div>
+    </section>
+
+    <section class="panel controls">
+      <div class="field">
+        <label for="grade">Мой класс</label>
+        <select id="grade">
+          <option value="1">1 класс</option><option value="2">2 класс</option><option value="3">3 класс</option>
+          <option value="4">4 класс</option><option value="5">5 класс</option><option value="6" selected>6 класс</option>
+          <option value="7">7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option>
+          <option value="10">10 класс</option><option value="11">11 класс</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="subject">Предмет</label>
+        <select id="subject">
+          <option value="math">Математика</option><option value="history">История</option>
+          <option value="russian">Русский язык</option><option value="science">Естествознание</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel lesson-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">МИНИ-УРОК</p><h2 id="lesson-title">Математика</h2></div>
+          <span class="pill">Коротко и понятно</span>
+        </div>
+        <div id="lesson-content" class="lesson-content"></div>
+        <div class="example-box">
+          <h3>Попробуй разобрать пример</h3>
+          <p id="example-question"></p>
+          <button class="secondary-btn" id="show-solution">Показать объяснение</button>
+          <p id="example-solution" class="solution hidden"></p>
+        </div>
+      </div>
+
+      <aside class="panel quiz-panel">
+        <p class="eyebrow">ПРОВЕРЬ СЕБЯ</p>
+        <h2>Мини-тест</h2>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+        <button id="next-question" class="primary-btn">Следующий вопрос</button>
+        <div class="score-line"><span>Правильных ответов</span><strong id="score">0</strong></div>
+      </aside>
+    </section>
+
+    <section class="panel helper">
+      <div>
+        <p class="eyebrow">ТРЕНАЖЁР</p>
+        <h2>Потренируйся самостоятельно</h2>
+        <p>Введи ответ к примеру. ClassMate проверит его и покажет подсказку.</p>
+      </div>
+      <div class="practice">
+        <label id="practice-label" for="answer">Сколько будет 7 × 8?</label>
+        <div class="answer-row">
+          <input id="answer" inputmode="numeric" placeholder="Твой ответ">
+          <button id="check-answer" class="primary-btn">Проверить</button>
+        </div>
+        <p id="practice-feedback" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+    <p class="disclaimer">ClassMate v2 — учебный тренажёр с подготовленными материалами, а не настоящий ИИ. Проверяй важные сведения по учебнику и материалам учителя.</p>
+  </main>
+  <footer>© ClassMate · Учись с пониманием 💙</footer>
+  <script src="app.js"></script>
+</body>
+</html>
